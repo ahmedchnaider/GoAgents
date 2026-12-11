@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 // Remove Stripe imports
 // Import API configuration
-import { endpoint } from '../api/config';
+import { DASHBOARD_URL, endpoint } from '../api/config';
 
 // Styled Components
 const Container = styled.div`
@@ -109,29 +109,6 @@ const FormContent = styled.div`
   }
 `;
 
-const Divider = styled.div`
-  text-align: center;
-  position: relative;
-  margin: 24px 0;
-  
-  &:before, &:after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 45%;
-    height: 1px;
-    background: #e0e0e0;
-  }
-  
-  &:before { left: 0; }
-  &:after { right: 0; }
-  
-  span {
-    background: white;
-    padding: 0 10px;
-    color: #6c757d;
-  }
-`;
 
 const InputGroup = styled.div`
   display: grid;
@@ -472,9 +449,8 @@ const Signup: React.FC = () => {
         }
       }
 
-      const data = await response.json();
-      // Redirect to solutions.tixaeagents.ai
-      window.location.href = 'https://solutions.tixaeagents.ai';
+      // Account created: continue to the customer dashboard
+      window.location.href = DASHBOARD_URL;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred during signup');
     } finally {

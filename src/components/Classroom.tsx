@@ -294,7 +294,7 @@ const Classroom: React.FC = () => {
               <CardImageWrapper>
                 <CardImage src={module.imageSrc} alt={module.title} />
                 <CardOverlay>
-                  <CardLogo>//A</CardLogo>
+                  <CardLogo>{'//A'}</CardLogo>
                   <CardTitle>{module.title}</CardTitle>
                 </CardOverlay>
               </CardImageWrapper>

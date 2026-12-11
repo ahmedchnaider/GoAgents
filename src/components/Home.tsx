@@ -1,9 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { API_URL, WHOP_URL } from '../api/config';
 
-
-// API base URL from environment variable
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 // Add a CSS keyframe animation for the shaking phone
 const shakePhoneStyle = `
@@ -25,14 +23,6 @@ const shakePhoneStyle = `
     100% { transform: scale(0.8); opacity: 0.5; }
   }
 `;
-
-// Map of business model IDs to their respective agent IDs
-const AGENT_IDS = {
-  community: 'tTKtg6VdMS9UKvKg2WtU',
-  dropshippers: 'szTb6eGNjla2iTx3hcu6',
-  themepages: 'byOtkIyMEY5GIhD',
-  influencers: 'z5Doy15F7X2L4aOy1EOv'
-};
 
 const Home: React.FC = () => {
   // State for fade-in animation
@@ -104,6 +94,11 @@ const Home: React.FC = () => {
   
   // Add state for mobile view
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Add state for background image and current business model
   const [selectedBgImage, setSelectedBgImage] = useState('influencer.jpg');
@@ -593,8 +588,8 @@ const Home: React.FC = () => {
         if (entry.isIntersecting) {
           const video = entry.target as HTMLVideoElement;
           if (video.paused) {
-            video.play().catch(error => {
-              console.log('Autoplay prevented:', error);
+            video.play().catch(() => {
+              // Autoplay can be blocked by the browser; the video stays paused.
             });
           }
         } else {
@@ -658,7 +653,7 @@ const Home: React.FC = () => {
           padding: '0 20px',
         }}>
           {/* Logo */}
-          <a href="#" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <a href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
             <img src="/assets/img/logo.png" alt="AI Agent Platform Logo" style={{ height: '37px' }} />
           </a>
 
@@ -3935,7 +3930,8 @@ In App Integration                  </span>
               position: 'relative', // Add position relative for tooltip positioning
             }}>
               <a 
-                href="#" 
+                href="#credits" 
+                role="button"
                 style={{
                   color: '#4361ee',
                   textDecoration: 'none',
@@ -5597,7 +5593,7 @@ In App Integration                  </span>
         </a>
 
         {/* WhatsApp bubble */}
-        <a href="#" onClick={(e) => {
+        <a href="#whatsapp" role="button" aria-label="WhatsApp" onClick={(e) => {
           e.preventDefault();
           // Create modal for j.jpg
           const modal = document.createElement('div');
@@ -5715,7 +5711,7 @@ In App Integration                  </span>
         </a>
         
         {/* Phone bubble - now placed before email */}
-        <a  onClick={() => scrollToSection(document.getElementById('experience-ai-voice') ? { current: document.getElementById('experience-ai-voice') } : null)} style={{ 
+        <a href="#experience-ai-voice" aria-label="Try the AI voice agent" onClick={(e) => { e.preventDefault(); scrollToSection(document.getElementById('experience-ai-voice') ? { current: document.getElementById('experience-ai-voice') } : null); }} style={{ 
           width: '45px', 
           height: '45px', 
           borderRadius: '50%', 
@@ -6212,22 +6208,22 @@ In App Integration                  </span>
               margin: 0,
             }}>
               <li style={{ marginBottom: '10px' }}>
-                <a href="#" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Product</a>
+                <a href="#demo" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Product</a>
               </li>
               <li style={{ marginBottom: '10px' }}>
-                <a href="#" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Capabilities</a>
+                <a href="#capabilities" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Capabilities</a>
               </li>
               <li style={{ marginBottom: '10px' }}>
-                <a href="#" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Agent Templates</a>
+                <a href="#automationCarousel" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Agent Templates</a>
               </li>
               <li style={{ marginBottom: '10px' }}>
-                <a href="#" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Pricing</a>
+                <a href={WHOP_URL} style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Pricing</a>
               </li>
               <li style={{ marginBottom: '10px' }}>
-                <a href="#" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Features</a>
+                <a href="#experience-ai-voice" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>Features</a>
               </li>
               <li style={{ marginBottom: '10px' }}>
-                <a href="#" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>AI Models</a>
+                <a href="#capabilities" style={{ color: '#666', textDecoration: 'none', fontSize: '14px' }}>AI Models</a>
               </li>
             </ul>
           </div>
@@ -6309,6 +6305,11 @@ In App Integration                  </span>
                   </span>
                   Subscribe
                 </button>
+                {subscriptionStatus && !subscriptionStatus.success && (
+                  <div role="alert" style={{ color: '#d62828', fontSize: '13px', marginTop: '8px' }}>
+                    {subscriptionStatus.message}
+                  </div>
+                )}
               </>
             )}
           </div>
@@ -6336,9 +6337,9 @@ In App Integration                  </span>
             gap: '20px',
             margin: '10px 0',
           }}>
-            <a href="#" style={{ color: '#666', textDecoration: 'none' }}>Privacy Policy</a>
-            <a href="#" style={{ color: '#666', textDecoration: 'none' }}>Terms of Service</a>
-            <a href="#" style={{ color: '#666', textDecoration: 'none' }}>Help Center</a>
+            <a href="/terms-and-policy" style={{ color: '#666', textDecoration: 'none' }}>Privacy Policy</a>
+            <a href="/terms-and-policy" style={{ color: '#666', textDecoration: 'none' }}>Terms of Service</a>
+            <a href={WHOP_URL} style={{ color: '#666', textDecoration: 'none' }}>Help Center</a>
           </div>
         </div>
       </footer>

@@ -1,70 +1,73 @@
-# Getting Started with Create React App
+# Go Agents
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Go Agents** lets businesses build their own AI voice and chat agents from ready-made templates: agents that answer calls, qualify and call new leads, reply on Instagram, WhatsApp and Discord, and book meetings around the clock.
 
-## Available Scripts
+> **The live product now runs on Whop: [go-agents.whop.site](https://go-agents.whop.site).**
+> I moved Go Agents to Whop hosting for more reliable payment handling: checkout, recurring subscriptions with a free trial, and demo-call booking all run on Whop's payment infrastructure instead of a self-managed Stripe integration.
+>
+> This repository is the original Go Agents web app (2025): the marketing site, interactive agent demos, signup flow and the Classroom.
 
-In the project directory, you can run:
+Built by **Ahmed Gacem** · [github.com/ahmedchnaider](https://github.com/ahmedchnaider)
 
-### `npm start`
+**Stack:** React 18 · TypeScript (TSX) · React Router 6 · Emotion · Create React App · deployed on Vercel, with a Node.js / Express API on Render
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What's in the app
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Route | What it does |
+|---|---|
+| `/` | Landing page: agent templates per business type (community, dropshipping, theme pages, influencers), a **live AI voice demo** that calls your phone, omnichannel and integrations sections, interactive pricing calculator with extra-credit slider, success stories, newsletter signup |
+| `/capabilities/omni-chat`, `/capabilities/phone-calls`, `/capabilities/tools` | Feature pages generated from one data-driven template (`src/data/capabilityData.js`) |
+| `/signup` | Account creation form (validation, error handling) posting to the API, then sending the customer to the dashboard |
+| `/classroom`, `/classroom/:moduleId/:slug` | Learning hub with modules and expandable lessons on building and selling AI agents |
+| `/terms-and-policy` | Terms of service and privacy policy |
 
-### `npm test`
+## How it talks to the backend
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```mermaid
+flowchart LR
+  V[Visitor] --> W[React app<br/>Vercel]
+  W -- /api/signup --> A[Express API<br/>Render]
+  W -- /api/tixiea/call<br/>/api/tixiea/save-lead --> A
+  A --> P[Voice agent platform<br/>live demo calls]
+  W -. pricing / checkout .-> H[Whop<br/>go-agents.whop.site]
+```
 
-### `npm run build`
+All URLs come from environment variables in `src/api/config.js`:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Variable | Purpose |
+|---|---|
+| `REACT_APP_API_URL` | Go Agents API (signup, demo calls, lead capture) |
+| `REACT_APP_WHOP_URL` | Live product on Whop, used for pricing and help links |
+| `REACT_APP_DASHBOARD_URL` | Where customers land after signup (defaults to the Whop URL) |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run it locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/ahmedchnaider/GoAgents.git
+cd GoAgents
+cp .env.example .env
+npm install
+npm start          # http://localhost:3000
+npm run build      # production build in /build
+```
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+├── api/config.js                 API, Whop and dashboard URLs from env
+├── components/
+│   ├── Home.tsx                  Landing page and live demos
+│   ├── Signup.tsx                Signup flow
+│   ├── Classroom.tsx             Course overview
+│   ├── ClassroomModule.tsx       Module and lesson view
+│   ├── TermsAndPolicy.tsx
+│   └── capabilities/             Data-driven feature pages
+└── data/capabilityData.js        Content for the capability pages
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Code quality
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Production build passes with **zero ESLint warnings**.
+- No secrets in the repository: only public URLs, read from environment variables.
+- Removed unused Stripe, Axios and template dependencies, legacy static pages and stylesheets, and dead code.

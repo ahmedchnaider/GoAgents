@@ -1,16 +1,13 @@
 {
   "name": "goagents",
-  "version": "0.1.0",
+  "version": "1.1.0",
+  "description": "Marketing site, signup flow and Classroom for Go Agents, a platform to build AI voice and chat agents. The live product now runs on Whop.",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.11.0",
-    "@stripe/react-stripe-js": "^2.9.0",
-    "@stripe/stripe-js": "^2.4.0",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
-    "axios": "^1.7.9",
-    "cra-template": "1.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.20.1",
@@ -24,8 +21,7 @@
   },
   "eslintConfig": {
     "extends": [
-      "react-app",
-      "react-app/jest"
+      "react-app"
     ]
   },
   "browserslist": {
@@ -39,6 +35,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "proxy": "http://localhost:5000"
+  }
 }

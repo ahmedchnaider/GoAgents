@@ -1,18 +1,15 @@
 /**
- * API Configuration for environment-specific URLs
+ * Environment-specific settings (see .env.example).
  */
 
-// API base URL - use environment variable with fallback
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+// Original Go Agents API (Node/Express on Render)
+export const API_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 
-// Stripe publishable key
-const STRIPE_PUBLISHABLE_KEY = process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY;
+// Go Agents is now sold and hosted on Whop (checkout, subscriptions, demo-call booking)
+export const WHOP_URL = process.env.REACT_APP_WHOP_URL || 'https://go-agents.whop.site';
 
-/**
- * Helper function to build API endpoints
- * @param {string} path - The API path (should start with /)
- * @returns {string} The full API URL
- */
-const endpoint = (path) => `${API_URL}${path}`;
+// Where new customers land after signing up
+export const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || WHOP_URL;
 
-export { API_URL, STRIPE_PUBLISHABLE_KEY, endpoint }; 
+/** Build a full API URL from a path that starts with "/". */
+export const endpoint = (path) => `${API_URL}${path}`;

@@ -581,7 +581,7 @@ const ResourceIcon = ({ type }: { type: string }) => {
 };
 
 const ClassroomModule: React.FC = () => {
-  const { moduleId, randomRoute } = useParams<{ moduleId: string, randomRoute: string }>();
+  const { moduleId } = useParams<{ moduleId: string }>();
   const module = getModuleById(moduleId || "");
   
   const [expandedLesson, setExpandedLesson] = useState<number | null>(null);

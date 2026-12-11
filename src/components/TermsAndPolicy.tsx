@@ -88,11 +88,6 @@ const HeaderContent = styled.div`
   flex-direction: column;
 `;
 
-const HeaderImage = styled.img`
-  height: 120px;
-  width: auto;
-  object-fit: contain;
-`;
 
 const Title = styled.h1`
   color: #333;
