@@ -1,3 +1,5 @@
+![Go Agents: a full call center in one voice agent](docs/banner.jpg)
+
 # Go Agents
 
 **Go Agents** lets businesses build their own AI voice and chat agents from ready-made templates: agents that answer calls, qualify and call new leads, reply on Instagram, WhatsApp and Discord, and book meetings around the clock.
