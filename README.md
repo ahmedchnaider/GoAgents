@@ -2,7 +2,23 @@
 
 # Go Agents
 
-**Go Agents** lets businesses build their own AI voice and chat agents from ready-made templates: agents that answer calls, qualify and call new leads, reply on Instagram, WhatsApp and Discord, and book meetings around the clock.
+**Go Agents** is an AI agent agency and platform. Businesses build their own AI voice and chat agents from ready-made templates, or we build and run them as a done-for-you service: agents that answer calls, qualify and call new leads, reply on Instagram, WhatsApp and Discord, and book meetings around the clock.
+
+## Built on Convocore
+
+Go Agents runs on **[Convocore](https://convocore.ai)**'s agent infrastructure and works with them in two ways:
+
+| Role | What it means |
+|---|---|
+| **Tester** | I worked with Convocore as a tester, putting voice and chat agents, knowledge bases and integrations through real business scenarios and reporting what broke before it reached customers |
+| **Reseller and agency** | Go Agents resells Convocore under its own brand: clients create agents on the Convocore backend through Go Agents, and we design, build and sell finished agents for them as an agency |
+
+What I bring to the agents:
+
+- **RAG (retrieval-augmented generation):** knowledge bases built from a client's documents, websites and FAQs, chunked and indexed so agents answer from the client's own facts instead of guessing
+- **AI automation:** lead capture, CRM updates, call follow-ups and booking flows wired around the agents (Make.com, webhooks, APIs)
+- **Custom tools and MCP servers:** function-calling tools and Model Context Protocol servers that let an agent check availability, look up orders, book meetings or write to a client's systems during the conversation
+- **Voice:** prompt and dialogue design for phone agents, voice selection (ElevenLabs) and call testing
 
 > **The live product now runs on Whop: [go-agents.whop.site](https://go-agents.whop.site).**
 > I moved Go Agents to Whop hosting for more reliable payment handling: checkout, recurring subscriptions with a free trial, and demo-call booking all run on Whop's payment infrastructure instead of a self-managed Stripe integration.
@@ -11,7 +27,7 @@
 
 Built by **Ahmed Gacem** · [github.com/ahmedchnaider](https://github.com/ahmedchnaider)
 
-**Stack:** React 18 · TypeScript (TSX) · React Router 6 · Emotion · Create React App · deployed on Vercel, with a Node.js / Express API on Render
+**Stack:** React 18 · TypeScript (TSX) · React Router 6 · Emotion · Create React App · deployed on Vercel, with a Node.js / Express API on Render · agents on Convocore
 
 ## What's in the app
 
@@ -30,7 +46,7 @@ flowchart LR
   V[Visitor] --> W[React app<br/>Vercel]
   W -- /api/signup --> A[Express API<br/>Render]
   W -- /api/tixiea/call<br/>/api/tixiea/save-lead --> A
-  A --> P[Voice agent platform<br/>live demo calls]
+  A --> P[Convocore<br/>voice and chat agents]
   W -. pricing / checkout .-> H[Whop<br/>go-agents.whop.site]
 ```
 
